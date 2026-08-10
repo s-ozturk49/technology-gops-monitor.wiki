@@ -2,5 +2,6 @@
 
 **Hafta 1**
 - [[Gün 01 — Kurulum, Git, GitHub|Gun-01-Kurulum-Git-GitHub]]
+- [[Gün 02 — React Temelleri|Gun-02-React-Temelleri]]
 
 *(Diğer günler eklendikçe burada listelenecek)*
