@@ -3,16 +3,14 @@
 
 **Günün hedefi:** Ekranda 5 tane sahte BTTH kaydı kart olarak görünecek, ve bu kartların hepsi senin yazdığın tek bir component'ten üretilmiş olacak.
 
-**Ön koşul:** Gün 01 bitmiş, proje GitHub'da: https://github.com/s-ozturk49/technology-gops-monitor
-
 ---
 
 ## ÖĞREN (09:15 – 12:00)
 
 ### 1. React'e giriş: component ve JSX — ~40 dakika
 
-Genel bakış videosu (10-15 dk): **React nedir, component ve JSX**
-https://www.youtube.com/results?search_query=react+nedir+component+jsx+kısa+anlatım
+Video: **React nedir, component ve JSX**
+https://www.youtube.com/watch?v=02y4KrGjKdo
 
 - Component = bir fonksiyon, geriye JSX döndürür.
 - JSX HTML değildir, JavaScript'tir. Bu yüzden `class` yerine `className`, `for` yerine `htmlFor`.
@@ -21,8 +19,8 @@ https://www.youtube.com/results?search_query=react+nedir+component+jsx+kısa+anl
 
 ### 2. Props — ~30 dakika
 
-Genel bakış videosu (5-10 dk): **React props**
-https://www.youtube.com/results?search_query=react+props+nedir+kısa+anlatım
+Video: **React props**
+https://www.youtube.com/watch?v=MB7HhYLImEU
 
 - Props = component'e dışarıdan verilen veri. Fonksiyon parametresi gibi.
 - **Props salt okunurdur.** Component kendi prop'unu değiştiremez.
@@ -40,8 +38,8 @@ function Ornek({ baslik, oncelik }: Props) {
 
 ### 3. useState ve liste render etme — ~45 dakika
 
-Genel bakış videosu (10-15 dk): **useState**
-https://www.youtube.com/results?search_query=react+usestate+kısa+anlatım+örnek
+Video: **useState**
+https://www.youtube.com/watch?v=x5mfP6MxoJY
 
 ```tsx
 const [sayac, setSayac] = useState(0);
