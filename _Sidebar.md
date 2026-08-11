@@ -3,5 +3,6 @@
 **Hafta 1**
 - [[Gün 01 — Kurulum, Git, GitHub|Gun-01-Kurulum-Git-GitHub]]
 - [[Gün 02 — React Temelleri|Gun-02-React-Temelleri]]
+- [[Gün 03 — TakeoffUI|Gun-03-TakeoffUI]]
 
 *(Diğer günler eklendikçe burada listelenecek)*
