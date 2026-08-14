@@ -6,5 +6,6 @@
 - [[Gün 03 — TakeoffUI|Gun-03-TakeoffUI]]
 - [[Gün 04 — Routing ve Mock Veri|Gun-04-Routing-Mock-Data]]
 - [[Gün 05 — BTTH Liste (Table)|Gun-05-BTTH-Liste]]
+- [[Gün 06 — Arama, Filtre, 1. Hafta Demosu|Gun-06-Filtre-Arama]]
 
 *(Diğer günler eklendikçe burada listelenecek)*
