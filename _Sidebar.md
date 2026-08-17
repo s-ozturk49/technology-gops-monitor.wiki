@@ -8,4 +8,7 @@
 - [[Gün 05 — BTTH Liste (Table)|Gun-05-BTTH-Liste]]
 - [[Gün 06 — Arama, Filtre, 1. Hafta Demosu|Gun-06-Filtre-Arama]]
 
+**Hafta 2**
+- [[Gün 07 — Detay Sayfası (Tabs)|Gun-07-Detay-Sayfasi]]
+
 *(Diğer günler eklendikçe burada listelenecek)*
