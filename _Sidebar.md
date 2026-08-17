@@ -10,5 +10,6 @@
 
 **Hafta 2**
 - [[Gün 07 — Detay Sayfası (Tabs)|Gun-07-Detay-Sayfasi]]
+- [[Gün 08 — Form ve Validasyon (Dialog)|Gun-08-Form-Validasyon]]
 
 *(Diğer günler eklendikçe burada listelenecek)*
