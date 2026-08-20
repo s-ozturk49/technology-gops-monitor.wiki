@@ -12,5 +12,6 @@
 - [[Gün 07 — Detay Sayfası (Tabs)|Gun-07-Detay-Sayfasi]]
 - [[Gün 08 — Form ve Validasyon (Dialog)|Gun-08-Form-Validasyon]]
 - [[Gün 09 — Ortak Yapı + BGVL|Gun-09-Ortak-Yapi-BGVL]]
+- [[Gün 10 — PR Modülü|Gun-10-PR-Modulu]]
 
 *(Diğer günler eklendikçe burada listelenecek)*
