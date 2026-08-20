@@ -13,5 +13,6 @@
 - [[Gün 08 — Form ve Validasyon (Dialog)|Gun-08-Form-Validasyon]]
 - [[Gün 09 — Ortak Yapı + BGVL|Gun-09-Ortak-Yapi-BGVL]]
 - [[Gün 10 — PR Modülü|Gun-10-PR-Modulu]]
+- [[Gün 11 — Dashboard + 2. Hafta Demosu|Gun-11-Dashboard]]
 
 *(Diğer günler eklendikçe burada listelenecek)*
