@@ -15,4 +15,7 @@
 - [[Gün 10 — PR Modülü|Gun-10-PR-Modulu]]
 - [[Gün 11 — Dashboard + 2. Hafta Demosu|Gun-11-Dashboard]]
 
+**Hafta 3**
+- [[Gün 12 — Spring Boot Başlangıç|Gun-12-Spring-Boot-Baslangic]]
+
 *(Diğer günler eklendikçe burada listelenecek)*
