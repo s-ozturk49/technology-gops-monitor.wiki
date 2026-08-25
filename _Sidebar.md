@@ -17,6 +17,6 @@
 
 **Hafta 3**
 - [[Gün 12 — Spring Boot Başlangıç|Gun-12-Spring-Boot-Baslangic]]
-- [[Gün 13 — REST + CRUD + Validasyon|Gun-13-REST-CRUD]]
+- [[Gün 13 — Monorepo + REST CRUD|Gun-13-REST-CRUD]]
 
 *(Diğer günler eklendikçe burada listelenecek)*

@@ -1,13 +1,17 @@
 # Gün 13 — Salı, 25.08.2026
-## REST tasarımı + CRUD + validasyon
+## Monorepo'ya geçiş + REST tasarımı + CRUD + validasyon
 
-**Günün hedefi:** BTTH için tam CRUD (oluştur, listele, getir, güncelle, sil), doğrulama, düzgün hata cevapları ve Swagger arayüzü.
+**Günün hedefi:** Önce iki repoyu (`technology-gops-monitor` frontend, `btth-api` backend) tek repoda birleştir. Sonra BTTH için tam CRUD (oluştur, listele, getir, güncelle, sil), doğrulama, düzgün hata cevapları ve Swagger arayüzü.
+
+> **Plan değişikliği:** Dün ikinci repoyu (`btth-api`) plana göre açtın. Bugün bundan vazgeçip **monorepo**ya geçiyoruz — tek repo (`technology-gops-monitor`), içinde `frontend/` ve `backend/` klasörleri. Sebep: iki repo yönetmek (iki remote, iki PR akışı, iki yerde senkron kalma) bu boyuttaki bir proje için gereksiz yük. Bugün önce bu birleştirmeyi yapacaksın, sonra her zamanki gibi devam.
+>
+> **Bugün iki iş var, süre dar.** Birleştirme ~1 saat sürer. Yetişmezse REST/CRUD'un son adımlarını (Swagger, tüm senaryoları deneme) yarına sarkıt — birleştirmeyi asla yarıda bırakma, yarım kalmış bir repo taşıması güvensizdir.
 
 ---
 
-## ÖĞREN (09:15 – 11:30)
+## ÖĞREN (09:15 – 11:00)
 
-### 1. REST ilkeleri — ~45 dakika
+### 1. REST ilkeleri — ~30 dakika
 
 Video: **REST API Nedir? Nasıl Çalışır? HTTP Metotları Nelerdir?**
 https://www.youtube.com/watch?v=XXdcuLV7QgQ
@@ -43,7 +47,7 @@ Kural: hata istemcinin suçuysa 4xx, sunucunun suçuysa 5xx.
 - `/api/btth/BTTH-2026-0001` → hangi kaynak (path)
 - `/api/btth?durum=Yeni&sayfa=2` → nasıl filtreleyeyim (query)
 
-### 2. DTO vs Entity — ~20 dakika
+### 2. DTO vs Entity — ~15 dakika
 
 - **Entity** = veritabanı tablosunun karşılığı
 - **DTO** = dışarıya gösterdiğin/aldığın veri
@@ -55,7 +59,7 @@ Kural: hata istemcinin suçuysa 4xx, sunucunun suçuysa 5xx.
 
 Bugün üç DTO yaz: `BtthDto` (dönen), `BtthOlusturRequest` (POST body), `BtthGuncelleRequest` (PUT body).
 
-### 3. Bean Validation — ~25 dakika
+### 3. Bean Validation — ~20 dakika
 
 Video: **147-Spring Boot Validasyon | MethodArgumentNotValidException Kodlamak**
 https://www.youtube.com/watch?v=FYTbYhgtsxI
@@ -76,7 +80,7 @@ public record BtthOlusturRequest(
 
 Controller'da `@Valid` yazmazsan bu annotation'lar **çalışmaz.** En sık yapılan hata.
 
-### 4. Merkezi hata yönetimi — ~20 dakika
+### 4. Merkezi hata yönetimi — ~15 dakika
 
 Video: **Spring Boot Hata Yönetimi — Custom Exception Handling @RestControllerAdvice @ExceptionHandler**
 https://www.youtube.com/watch?v=fKK9KcVawQk
@@ -85,15 +89,123 @@ https://www.youtube.com/watch?v=fKK9KcVawQk
 
 ---
 
-## UYGULA (11:30 – 17:00)
+## UYGULA (11:00 – 17:00)
 
-### Adım 0 — Branch aç
+### Adım 0 — Monorepo'ya geçiş
+
+Frontend reposunda başla:
+
+```powershell
+cd $env:USERPROFILE\Developer\technology-gops-monitor
+git checkout main
+git pull
+git checkout -b chore/monorepo-birlestirme
+```
+
+**0a — Frontend kodunu `frontend/` klasörüne taşı.** `git mv` kullan — dosyayı sil-yeniden-ekle yerine taşıma olarak kaydeder, git geçmişi korunur:
+
+```powershell
+mkdir frontend
+git mv src frontend\
+git mv public frontend\
+git mv index.html frontend\
+git mv package.json frontend\
+git mv package-lock.json frontend\
+git mv vite.config.ts frontend\
+git mv tsconfig.json frontend\
+git mv tsconfig.app.json frontend\
+git mv tsconfig.node.json frontend\
+git mv eslint.config.js frontend\
+git mv .gitignore frontend\
+git mv README.md frontend\
+```
+
+`docs/` klasörünü **kökte bırak** — günlük notların tüm projeye ait, sadece frontend'e değil.
+
+**Test et:**
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Tarayıcıda aç, her şey eskisi gibi görünmeli. `node_modules` neden yeniden kurmak gerekti? Zaten `.gitignore`'daydı, git'te hiç yoktu — taşıma onu etkilemedi, `frontend/` klasörü içinde henüz yoktu.
+
+Çalışıyorsa commit at:
+
+```powershell
+cd ..
+git add .
+git commit -m "chore: move frontend code into frontend/ folder for monorepo"
+```
+
+Doğrula — geçmiş gerçekten korundu mu:
+
+```powershell
+git log --follow --oneline frontend\package.json
+```
+
+Dünkü ve önceki tüm commit'leri görmelisin, sadece bugünkü taşıma değil.
+
+**0b — Backend kodunu `backend/` klasörü olarak içeri al.** Backend'in kendi git geçmişi bu repoya doğrudan taşınmıyor — iki ayrı geçmişi birleştirmek (`git subtree`) bu aşamada gereksiz karmaşıklık. Basit yol: dosyaları kopyala, tek commit'te ekle.
+
+```powershell
+Copy-Item -Recurse -Exclude @('.git','target') $env:USERPROFILE\Developer\btth-api $env:USERPROFILE\Developer\technology-gops-monitor\backend
+```
+
+`backend/.gitignore` geldi mi kontrol et (Spring Initializr'ın verdiği, `target/` içermeli). Gelmediyse `btth-api` reposundan elle kopyala.
+
+```powershell
+git add backend
+git status
+```
+
+`backend/target/` görünmemeli — görünüyorsa `.gitignore` eksik demektir, önce onu düzelt.
+
+```powershell
+git commit -m "chore: fold backend into monorepo as backend/ (history not preserved, see btth-api repo)"
+```
+
+> Backend'in commit geçmişi burada görünmeyecek — bilerek. Eski `btth-api` reposu GitHub'da arşiv olarak kalıyor, geçmişe bakman gerekirse oradan bakarsın. Bu bir kayıp değil, bilinçli bir sadeleştirme; commit mesajında bunu açıkça yazman bu yüzden önemli.
+
+**0c — Test et: ikisi de aynı anda çalışıyor mu?**
+
+```powershell
+cd backend
+.\mvnw.cmd spring-boot:run
+```
+
+Ayrı bir terminalde:
+
+```powershell
+cd $env:USERPROFILE\Developer\technology-gops-monitor\frontend
+npm run dev
+```
+
+İkisi de ayakta kalmalı, birbirini etkilememeli (farklı portlar: 5188 civarı frontend, 8080 backend).
+
+**0d — Eski `btth-api` reposunu arşivle** (silme, arşivle — geri dönüş için). GitHub'da repo → Settings → en altta "Archive this repository".
+
+**0e — Push ve PR:**
+
+```powershell
+git push -u origin chore/monorepo-birlestirme
+```
+
+PR aç, diff'ini oku — `frontend/` altındaki dosyaların "renamed" (taşındı) olarak göründüğünü, "deleted+added" olmadığını doğrula. Merge et, `main`'e dön, `git pull`.
+
+**Bundan sonra tüm komutların önünde `backend/` veya `frontend/` olacak** — hangi klasörde olduğuna dikkat et.
+
+### Adım 1 — Branch aç (REST/CRUD işi için)
 
 ```powershell
 git checkout -b feat/btth-crud
 ```
 
-### Adım 1 — Enum'ları yaz
+### Adım 2 — Enum'ları yaz
+
+`backend/src/main/java/com/sirket/btthapi/btth/` altında:
 
 ```java
 public enum Oncelik { DUSUK, ORTA, YUKSEK, KRITIK }
@@ -114,7 +226,7 @@ public enum BtthDurum { YENI, INCELEMEDE, ONAY_BEKLIYOR, TAMAMLANDI, REDDEDILDI 
 > ```
 > 15. günde frontend ile hangi biçimin konuşulacağına karar vereceksin. **Şimdiden düşün:** JSON'da `"YENI"` mi `"Yeni"` mi gidecek? (Öneri: `"YENI"` gitsin, ekranda gösterilecek metni frontend çevirsin.)
 
-### Adım 2 — In-memory repository
+### Adım 3 — In-memory repository
 
 Henüz veritabanı yok, yarın gelecek. Arada bir katman koy ki yarın sadece bu sınıfı değiştir:
 
@@ -143,7 +255,7 @@ public class BtthInMemoryRepository {
 
 `ConcurrentHashMap` kullanıyoruz çünkü web sunucusu isteklere aynı anda cevap verir. Normal `HashMap` burada güvenli değil.
 
-### Adım 3 — Service katmanı
+### Adım 4 — Service katmanı
 
 ```java
 @Service
@@ -183,7 +295,7 @@ public class BtthService {
 
 Durumu servis belirliyor, istemci değil. **İş kuralı service'te durur.**
 
-### Adım 4 — Controller
+### Adım 5 — Controller
 
 ```java
 @RestController
@@ -228,7 +340,7 @@ public class BtthController {
 
 Controller ince: alıyor, servise veriyor, dönüyor. İş kuralı yok.
 
-### Adım 5 — Hata yönetimi
+### Adım 6 — Hata yönetimi
 
 ```java
 @RestControllerAdvice
@@ -262,9 +374,9 @@ public class GlobalHataYakalayici {
 
 Bu format 15. günde frontend'in hata gösterimini kolaylaştıracak — alan bazlı hatalar doğrudan form alanlarına basılabilir.
 
-### Adım 6 — Swagger (OpenAPI)
+### Adım 7 — Swagger (OpenAPI)
 
-`pom.xml`e ekle:
+`backend/pom.xml`e ekle:
 
 ```xml
 <dependency>
@@ -280,7 +392,7 @@ Yeniden başlat → `http://localhost:8080/swagger-ui.html`
 
 Artık tüm endpoint'leri tarayıcıdan deneyebilirsin. Postman'a gerek yok.
 
-### Adım 7 — Hepsini dene
+### Adım 8 — Hepsini dene
 
 Swagger üzerinden sırayla:
 1. `GET /api/btth` → liste geliyor mu?
@@ -291,13 +403,15 @@ Swagger üzerinden sırayla:
 6. `PUT` → 200
 7. `DELETE` → 204, sonra `GET` → 404
 
-### Adım 8 — Commit, push, PR
+### Adım 9 — Commit, push, PR
 
 ```powershell
-git add .
+git add backend
 git commit -m "feat: add BTTH CRUD endpoints with validation and error handling"
 git push -u origin feat/btth-crud
 ```
+
+PR aç, merge et, `main`'e dön.
 
 ---
 
@@ -305,18 +419,22 @@ git push -u origin feat/btth-crud
 
 Demoyu Swagger UI üzerinden yap.
 
+- [ ] Repo kökünde `frontend/` ve `backend/` klasörlerini göster
+- [ ] `git log --follow` ile frontend'in geçmişinin korunduğunu göster
+- [ ] Eski `btth-api` reposunun arşivlendiğini göster
 - [ ] Yukarıdaki 7 senaryoyu sırayla çalıştır
 - [ ] Validasyon hatası cevabını göster, alan bazlı hataları anlat
 - [ ] "POST neden 201 dönüyor, 200 değil?" sorusunu cevapla
 - [ ] "durum alanını neden POST body'de kabul etmiyorum?" sorusunu cevapla
 - [ ] DTO ile entity farkını anlat
+- [ ] "İki repo yerine neden monorepo'ya geçtik?" sorusunu kendi cümlenle anlat
 - [ ] `@Valid`i silsen ne olur, anlat
 
 ---
 
 ## TAMAMLANMA KRİTERİ
 
-5 endpoint çalışıyor, doğru durum kodları dönüyor, geçersiz istek 400 + anlamlı mesaj veriyor, Swagger açılıyor.
+Repo birleşmiş (`frontend/` + `backend/`, tek repo), frontend hâlâ eskisi gibi çalışıyor, 5 endpoint çalışıyor, doğru durum kodları dönüyor, geçersiz istek 400 + anlamlı mesaj veriyor, Swagger açılıyor.
 
 ## YAPAY ZEKA İPUÇLARI
 
@@ -324,9 +442,13 @@ Demoyu Swagger UI üzerinden yap.
 - "Bean Validation'da tarih için hangi annotation'lar var?"
 - "Bu controller'da iş kuralı sızmış mı?" — katman disiplini için iyi soru
 - "10 adet gerçekçi başlangıç kaydı için Java kodu üret"
+- "`git mv` ile klasöre taşımak, dosyayı silip yeniden eklemekten neden farklı, `git log --follow` bunu nasıl gösteriyor?"
 
 ## TAKILIRSAN
 
+- `git mv` sonrası frontend çalışmıyor → `frontend/` içinde `npm install` çalıştırmayı unutmuşsun
+- `git status` `backend/target/` gösteriyor → `.gitignore` kopyalanmamış, `btth-api` reposundan elle al
+- İki uygulama aynı anda çalışmıyor, port çakışması → frontend ve backend farklı portlarda (5188 / 8080), ikisi de aynı anda açıksa birbirini etkilememeli; etkiliyorsa yanlışlıkla aynı porta yapılandırmış olabilirsin
 - Validasyon çalışmıyor → `@Valid` eksik, veya `spring-boot-starter-validation` bağımlılığı yok
 - 404 yerine 500 alıyorum → exception handler yazılmamış veya yanlış exception tipini yakalıyor
 - `LocalDate` JSON'da garip görünüyor → `application.properties` içine `spring.jackson.serialization.write-dates-as-timestamps=false`
