@@ -19,5 +19,5 @@
 - [[Gün 12 — Spring Boot Başlangıç|Gun-12-Spring-Boot-Baslangic]]
 - [[Gün 13 — Monorepo + REST CRUD|Gun-13-REST-CRUD]]
 - [[Gün 14 — Veritabanı (JPA + H2)|Gun-14-Veritabani]]
-
-*(Diğer günler eklendikçe burada listelenecek)*
+- [[Gün 15 — Frontend/Backend Bağlantısı|Gun-15-Frontend-Backend-Baglanti]]
+- [[Gün 16 — Final Demo|Gun-16-Final]]
